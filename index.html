@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#F5F2EE" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="KerfTest" />
+  <meta name="description" content="FABER snijoptimalisatie voor de werkplaats" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>KerfTest · FABER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ══ INSTALL BANNER ══════════════════════════ -->
+<div id="install-banner" class="install-banner hidden">
+  <div class="install-text">
+    <span class="install-icon">⊕</span>
+    <span>Installeer KerfTest op je apparaat</span>
+  </div>
+  <div class="install-actions">
+    <button class="btn-install" onclick="App.installPWA()">Installeren</button>
+    <button class="btn-install-close" onclick="App.dismissInstall()">✕</button>
+  </div>
+</div>
+
+<!-- ══ APP SHELL ═══════════════════════════════ -->
+<div id="app">
+
+  <!-- ── TOP BAR ──────────────────────────────── -->
+  <header id="topbar" class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-faber">FABER</span>
+      <span class="brand-dot">·</span>
+      <span class="brand-app">KerfTest</span>
+    </div>
+    <div id="topbar-actions" class="topbar-actions"></div>
+  </header>
+
+  <!-- ── MAIN CONTENT ──────────────────────────── -->
+  <main id="main-content" class="main-content"></main>
+
+  <!-- ── BOTTOM NAV ───────────────────────────── -->
+  <nav id="bottom-nav" class="bottom-nav">
+    <button class="nav-tab active" data-tab="home" onclick="App.navigate('home')">
+      <span class="nav-icon">⌂</span>
+      <span class="nav-label">Home</span>
+    </button>
+    <button class="nav-tab" data-tab="cutlist" onclick="App.navigate('cutlist')">
+      <span class="nav-icon">◫</span>
+      <span class="nav-label">Snijlijst</span>
+    </button>
+    <button class="nav-tab" data-tab="sawmode" onclick="App.navigate('sawmode')">
+      <span class="nav-icon">◈</span>
+      <span class="nav-label">Zagen</span>
+    </button>
+    <button class="nav-tab" data-tab="settings" onclick="App.navigate('settings')">
+      <span class="nav-icon">⚙</span>
+      <span class="nav-label">Inst.</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ══ SAW MODE OVERLAY ════════════════════════ -->
+<div id="saw-overlay" class="saw-overlay hidden" onclick="SawMode.next()">
+  <div id="saw-inner" class="saw-inner"></div>
+  <div class="saw-controls" onclick="event.stopPropagation()">
+    <button class="saw-ctrl-btn" id="saw-prev-btn" onclick="SawMode.prev()">◀ VORIGE</button>
+    <div class="saw-progress-wrap">
+      <div class="saw-progress-bar">
+        <div id="saw-progress-fill" class="saw-progress-fill"></div>
+      </div>
+      <div id="saw-progress-label" class="saw-progress-label"></div>
+    </div>
+    <button class="saw-ctrl-btn" onclick="SawMode.exit()">STOP ✕</button>
+  </div>
+</div>
+
+<!-- ══ TOAST ════════════════════════════════════ -->
+<div id="toast" class="toast"></div>
+
+<script src="optimizer.js"></script>
+<script src="saw-mode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
